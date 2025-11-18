@@ -3,14 +3,14 @@
 namespace App\Controllers;
 
 
-use \PDO, \App\Models\BooksRepository, App\Models\AuthorsRepository;
+use \PDO, \App\Models\BooksRepository, App\Models\AuthorsRepository, Core\DB;
 
 abstract class PagesController
 {
-    public static function homeAction(PDO $conn)
+    public static function homeAction()
     {
-        $books = BooksRepository::findAll($conn, 3);
-        $authors = AuthorsRepository::findAll($conn, 3);
+        $books = BooksRepository::findAll(3);
+        $authors = AuthorsRepository::findAll(3);
 
         global $content, $title;
         ob_start();

@@ -11,4 +11,4 @@
 
 //version 2 on utilise cela parce que on n'a pas besoin d'instancier la methode,
 // plutôt on utilise ce methode statique(static: ça devient la methode de la classe)
-\App\Controllers\PagesController::homeAction($conn);
+\App\Controllers\PagesController::homeAction();
