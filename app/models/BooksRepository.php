@@ -4,7 +4,7 @@ namespace App\Models;
 
 use \PDO;
 
-abstract class BookRepository
+abstract class BooksRepository
 {
     public static function findAll(PDO $conn, int $limit = 9): array
     {
