@@ -15,4 +15,12 @@ abstract class DB
             echo $e->getMessage();
         }
     }
+
+    public static function getConnection()
+    {
+        if (!SELF::$connection):
+            SELF::setConnection();
+        endif;
+        return SELF::$connection;
+    }
 }
