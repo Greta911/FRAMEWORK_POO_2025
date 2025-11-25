@@ -1,5 +1,6 @@
 <?php
-
+if (isset($_GET['books'])):
+    include_once '../app/routers/books.php';
 //ROUTE PAR DEFAUT
 //PATTERN/ /
 //CTRL: pagesController
@@ -11,4 +12,6 @@
 
 //version 2 on utilise cela parce que on n'a pas besoin d'instancier la methode,
 // plutôt on utilise ce methode statique(static: ça devient la methode de la classe)
-\App\Controllers\PagesController::homeAction();
+else:
+    \App\Controllers\PagesController::homeAction();
+endif;
