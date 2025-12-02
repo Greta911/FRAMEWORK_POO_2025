@@ -2,35 +2,10 @@
 
 namespace App\Models;
 
-class Book
+class Book extends \Core\Model
 {
     //id, title, resume, author_id, category_id, created_at
-    public $id, $isbn, $title, $cover, $resume, $author_id, $category_id, $created_at;
+    public $isbn, $title, $cover, $resume, $author_id, $category_id;
 
-    private $author;
-
-    public function __get(string $prop): mixed  //
-    {
-        $setterName =  "set" . ucfirst($prop);
-        if (method_exists($this, $setterName)):
-            $this->$setterName();
-            return $this->$prop;
-        endif;
-        return true;
-    }
-
-
-    public function setAuthor(): void
-    {
-        if ($this->author):
-            $this->author = AuthorsRepository::findOneById($this->author_id);
-        endif;
-    }
-
-    public function setCategory(): void
-    {
-        if ($this->category):
-            $this->category = CategoriesRepository::findOneById($this->category_id);
-        endif;
-    }
+    protected $author, $category;
 }

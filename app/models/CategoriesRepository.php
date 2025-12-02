@@ -1,8 +1,11 @@
 <?php
 
+
 namespace App\Models;
 
-use PDO, Core\DB;
+
+use \PDO, PDOException, \Core\DB;
+
 
 abstract class CategoriesRepository
 {
@@ -14,6 +17,7 @@ abstract class CategoriesRepository
         $rs = DB::getConnection()->query($sql);
         return $rs->fetchAll(PDO::FETCH_CLASS, Category::class);
     }
+
 
     public static function findOneById(int $id): Category
     {

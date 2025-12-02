@@ -1,9 +1,11 @@
 <?php
 
+
 namespace App\Controllers;
 
 
-use \PDO, \App\Models\BooksRepository, App\Models\AuthorsRepository, Core\DB;
+use \App\Models\BooksRepository, \App\Models\AuthorsRepository;
+
 
 abstract class PagesController
 {
@@ -11,6 +13,7 @@ abstract class PagesController
     {
         $books = BooksRepository::findAll(3);
         $authors = AuthorsRepository::findAll(3);
+
 
         global $content, $title;
         ob_start();

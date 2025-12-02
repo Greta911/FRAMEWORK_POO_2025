@@ -1,15 +1,18 @@
 <?php
 
+
 namespace App\Controllers;
 
 
-use \PDO, \App\Models\BooksRepository, App\Models\AuthorsRepository, Core\DB;
+use \App\Models\BooksRepository;
+
 
 abstract class BooksController
 {
-    public static function showAction(int $id)
+    public static function showAction(int $id): void
     {
-        $books = BooksRepository::findOneById($id);
+        $book = BooksRepository::findOneById($id);
+
 
         global $content, $title;
         $title = $book->title;
