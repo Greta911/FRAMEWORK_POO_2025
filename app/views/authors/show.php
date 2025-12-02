@@ -5,3 +5,8 @@
 <div>
     <?php echo $author->biography; ?>
 </div>
+<ul class="border-y-2 border-gray-300 py-4">
+    <li>Books:
+    </li>
+
+</ul>

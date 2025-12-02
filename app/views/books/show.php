@@ -1,8 +1,9 @@
 <h2 class="text-3xl">
-    <?php echo $book->title; ?>
+    <?php Core\Template::startSection('title') ?>
 </h2>
+<?php Core\Template::endSection() ?>
 <div>
-    <?php echo $book->resume; ?>
+    <?php Core\Template::startSection('content') ?>
 </div>
 
 
@@ -14,3 +15,4 @@
     <li>ISBN: <?php echo $book->isbn; ?></li>
     <li>Category: <?php echo $book->category->name; ?></li>
 </ul>
+<?php Core\Template::endSection() ?>
